@@ -2,38 +2,41 @@
 
 ## Scope
 
-The publishable static path is the `docs/public/` directory.
+This repo is already arranged as a static evaluator kit at the repository root.
 
 Canonical entry page:
 
-- `docs/public/index.html`
+- `index.html`
 
-Supporting files:
+Supporting public files:
 
-- `docs/public/kit.css`
-- `docs/public/quickstart.html`
-- `docs/public/api-overview.html`
-- `docs/public/webhook-flow.html`
-- `docs/public/roi-calculator.html`
-- `docs/public/receipt-viewer.html`
+- `kit.css`
+- `quickstart.html`
+- `api-overview.html`
+- `webhook-flow.html`
+- `roi-calculator.html`
+- `receipt-viewer.html`
+- `submit-payload.html`
+- `docs/`
+- `examples/`
 
 ## No-Build Option
 
 This kit is static. No backend or build system is required.
 
-To publish it, expose the entire `docs/public/` directory from any static file host.
+To publish it, expose the repository root as static content.
 
 ## Local Preview
 
 Two simple options:
 
-1. Open `docs/public/index.html` directly in a browser.
-2. Serve `docs/public/` from a basic local static server if you want normal relative-URL behavior.
+1. Open `index.html` directly in a browser.
+2. Serve the repo root from a basic local static server if you want normal relative-URL behavior.
 
 ## Publishing Rule
 
-Publish the whole folder, not just one file, so the navigation and stylesheet stay intact.
+Publish the whole kit, not just one page, so navigation, examples, and supporting docs stay intact.
 
 ## Scope Boundary
 
-This publishing note is only for the evaluator kit. It does not add new runtime endpoints, hosting dashboards, or product capabilities.
+This publishing note is only for the public evaluator kit. It does not add new runtime endpoints or broaden the public Phase 1 surface.

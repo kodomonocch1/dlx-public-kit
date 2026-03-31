@@ -13,10 +13,9 @@
         <nav class="kit-nav" aria-label="Evaluator kit">
           <a href="./index.html" aria-current="page">Index</a>
           <a href="./quickstart.html">Quickstart</a>
-          <a href="./submit-payload.html">Submit Payload</a>
           <a href="./api-overview.html">API Overview</a>
-          <a href="./webhook-flow.html">Webhook Flow</a>
-          <a href="./roi-calculator.html">ROI Calculator</a>
+          <a href="./docs/verification-phase1.md">Verification</a>
+          <a href="./docs/positioning-phase1.md">Positioning</a>
           <a href="./receipt-viewer.html">Receipt Viewer</a>
         </nav>
       </div>
@@ -24,20 +23,23 @@
 
     <main class="kit-main">
       <section class="kit-hero">
-        <p class="kit-eyebrow">DLX / Auditable Execution Gateway</p>
-        <h1>One narrow evaluator path for Phase 1.</h1>
+        <p class="kit-eyebrow">DLX Phase 1 / Trust Proxy</p>
+        <h1>One narrow evaluator path for the public surface.</h1>
         <p class="kit-lede">
-          This evaluator kit covers the current managed execution endpoint: submit work, receive an
-          accepted response, and end in either succeeded or failed_safe.
+          DLX Phase 1 is presented publicly as a thin MCP-native trust proxy. Evaluators call
+          <span class="kit-inline-code">extract</span>, then
+          <span class="kit-inline-code">get_execution</span>, and judge the boundary by whether
+          work ends in <span class="kit-inline-code">succeeded</span> or
+          <span class="kit-inline-code">failed_safe</span>.
         </p>
         <p class="kit-copy">
-          Current live evaluation base URL:
-          <span class="kit-inline-code">https://nurturing-nurturing-production.up.railway.app</span>
+          The gateway remains behind this surface as an internal / secondary delivery layer. It is
+          not the public product face for Phase 1.
         </p>
         <div class="kit-actions">
           <a class="kit-button" href="./quickstart.html">Start With Quickstart</a>
-          <a class="kit-button secondary" href="./submit-payload.html">Submit One Payload</a>
-          <a class="kit-button secondary" href="./api-overview.html">Inspect API Shape</a>
+          <a class="kit-button secondary" href="./api-overview.html">Review API Shape</a>
+          <a class="kit-button secondary" href="./docs/verification-phase1.md">Read Verification Note</a>
         </div>
       </section>
 
@@ -45,145 +47,124 @@
         <article class="kit-card" id="what-this-is">
           <h2>What This Is</h2>
           <p>
-            The current public surface is a narrow managed execution endpoint for Auditable
-            Execution Gateway. It accepts work, returns an accepted-first status, and converges to
-            either succeeded or failed_safe.
+            The current public surface is intentionally small: one guarded extraction path and one
+            status lookup path at the trust boundary.
           </p>
           <div class="kit-pill-row">
-            <span class="kit-pill">auditable execution</span>
-            <span class="kit-pill">accepted-first flow</span>
-            <span class="kit-pill">terminal outcomes</span>
-            <span class="kit-pill">workflow safety layer</span>
+            <span class="kit-pill">mcp-native proxy</span>
+            <span class="kit-pill">extract</span>
+            <span class="kit-pill">get_execution</span>
+            <span class="kit-pill">receipt reference</span>
           </div>
         </article>
 
         <article class="kit-card" id="quickstart">
           <h2>Quickstart</h2>
           <p>
-            Best first link for a general technical evaluator. Covers create, poll, terminal
-            states, and the narrow current surface.
+            Best first link for a technical evaluator. Covers
+            <span class="kit-inline-code">tools/list</span>,
+            <span class="kit-inline-code">extract</span>,
+            <span class="kit-inline-code">get_execution</span>, and terminal result interpretation
+            without extra product framing.
           </p>
           <div class="kit-actions">
             <a class="kit-button" href="./quickstart.html">Open Quickstart</a>
           </div>
         </article>
 
-        <article class="kit-card" id="submit-payload">
-          <h2>Submit One Payload</h2>
-          <p>
-            Use this narrow design-partner path when you want evaluator review on one real payload,
-            one target schema, and the downstream risk if failure is expensive.
-          </p>
-          <div class="kit-pill-row">
-            <span class="kit-pill">one sample payload</span>
-            <span class="kit-pill">target schema</span>
-            <span class="kit-pill">polling or webhook</span>
-          </div>
-          <div class="kit-actions">
-            <a class="kit-button" href="./submit-payload.html">Request Evaluator Review</a>
-          </div>
-        </article>
-
-        <article class="kit-card" id="roi-calculator">
-          <h2>ROI Calculator</h2>
-          <p>
-            Use when the conversation is about silent-failure cost, rework, downstream loss, and
-            workflow insurance rather than model access.
-          </p>
-          <div class="kit-actions">
-            <a class="kit-button" href="./roi-calculator.html">Open ROI Calculator</a>
-          </div>
-        </article>
-
-        <article class="kit-card" id="receipt-viewer">
-          <h2>Audit Receipt Viewer</h2>
-          <p>
-            Best trust artifact for explaining what a public-safe receipt proves, what it does not
-            prove, and how succeeded versus failed_safe is represented.
-          </p>
-          <div class="kit-actions">
-            <a class="kit-button" href="./receipt-viewer.html">Open Receipt Viewer</a>
-          </div>
-        </article>
-
         <article class="kit-card" id="api-overview">
-          <h2>API Overview</h2>
+          <h2>API Surface</h2>
           <p>
-            Shows the current route shape, request payload, accepted-first response, succeeded
-            response, and failed_safe response without adding any broader product assumptions.
+            Shows the narrow Phase 1 public surface, the accepted-first response, terminal
+            <span class="kit-inline-code">succeeded</span> and
+            <span class="kit-inline-code">failed_safe</span> examples, and receipt-reference
+            meaning.
           </p>
           <div class="kit-actions">
             <a class="kit-button" href="./api-overview.html">Open API Overview</a>
           </div>
         </article>
 
-        <article class="kit-card" id="webhook-flow">
-          <h2>Webhook Flow</h2>
+        <article class="kit-card" id="verification">
+          <h2>Verification</h2>
           <p>
-            Explains how completion notification relates to workflow truth, and why delivery state
-            stays separate from validated business outcome.
+            Summarizes the current local verification evidence in a public-safe way: repo-local MCP
+            probe, narrow tool list, terminal success, and receipt reference present.
           </p>
           <div class="kit-actions">
-            <a class="kit-button" href="./webhook-flow.html">Open Webhook Flow</a>
+            <a class="kit-button" href="./docs/verification-phase1.md">Open Verification Note</a>
+          </div>
+        </article>
+
+        <article class="kit-card" id="positioning">
+          <h2>Positioning</h2>
+          <p>
+            Explains why the public story is trust-proxy-first, why the gateway stays secondary,
+            and why the surface remains deliberately narrow in Phase 1.
+          </p>
+          <div class="kit-actions">
+            <a class="kit-button" href="./docs/positioning-phase1.md">Open Positioning Note</a>
+          </div>
+        </article>
+
+        <article class="kit-card" id="receipt-viewer">
+          <h2>Receipt Viewer</h2>
+          <p>
+            Public-safe trust artifact view for explaining what a receipt proves, what it does not
+            prove, and how <span class="kit-inline-code">succeeded</span> differs from
+            <span class="kit-inline-code">failed_safe</span>.
+          </p>
+          <div class="kit-actions">
+            <a class="kit-button" href="./receipt-viewer.html">Open Receipt Viewer</a>
           </div>
         </article>
       </section>
 
-      <section class="kit-section" id="sdk-example">
-        <h2>SDK Example</h2>
+      <section class="kit-section" id="mcp-example">
+        <h2>Minimal MCP Example</h2>
         <p class="kit-copy">
-          The repo-local TypeScript SDK stays small: <span class="kit-inline-code">createExecution</span>
-          and <span class="kit-inline-code">getExecution</span>. The example below matches the
-          current gateway route and status vocabulary.
+          The evaluator path stays small. Call <span class="kit-inline-code">extract</span>,
+          capture <span class="kit-inline-code">executionId</span>, then call
+          <span class="kit-inline-code">get_execution</span> until the run reaches a terminal
+          outcome.
         </p>
-        <div class="kit-notice">
-          <p>An evaluation API key is required for live testing.</p>
-        </div>
-        <pre class="kit-code">const client = new DlxClient({
-  baseUrl: "https://nurturing-nurturing-production.up.railway.app",
-  apiKey: "&lt;YOUR_EVAL_API_KEY&gt;",
-});
-
-const accepted = await client.createExecution({
-  input: { text: "phase1-success" },
+        <pre class="kit-code">extract({
+  input: { text: "Extract the status token from: order=DLX-1001; status=approved" },
   outputContract: "contract:extract.result.v1",
-  budget: { maximumEu: 1 },
-  idempotencyKey: "sdk-example-1",
+  budget: { maximumEu: 1, reserveEu: 1 },
+  idempotencyKey: "phase1-eval-001"
 });
 
-const execution = await client.getExecution(accepted.executionId);</pre>
+get_execution({
+  executionId: "exec_01hzphase1example"
+});</pre>
         <p class="kit-copy">
-          Repo files: <span class="kit-inline-code">packages/sdk-typescript/</span> and
-          <span class="kit-inline-code">examples/sdk-basic.ts</span>.
+          Sanitized examples live in <span class="kit-inline-code">examples/phase1/</span>,
+          including a placeholder MCP config template.
         </p>
       </section>
 
       <section class="kit-section" id="next-step">
-        <h2>Contact / Next Step</h2>
-        <p class="kit-copy">
-          Keep the next step narrow: request an evaluation API key, send one payload for review, or
-          use the design-partner path for evaluator review.
-        </p>
+        <h2>Next Step</h2>
         <div class="kit-cta">
-          <h3>Evaluator Contact</h3>
+          <h3>Evaluator Access</h3>
           <p>
-            Email <a href="mailto:tetsutetsu11@icloud.com">tetsutetsu11@icloud.com</a> to request
-            an evaluation API key, submit one payload for review, or ask for evaluator access.
+            Email <a href="mailto:tetsutetsu11@icloud.com">tetsutetsu11@icloud.com</a> for
+            evaluation access or public Phase 1 questions.
           </p>
           <ul class="kit-list">
-            <li>request an evaluation API key</li>
-            <li>submit one payload for review</li>
-            <li>contact for evaluator access</li>
+            <li>request evaluation access</li>
+            <li>review the example requests and responses</li>
+            <li>validate the narrow <span class="kit-inline-code">extract</span> / <span class="kit-inline-code">get_execution</span> path</li>
           </ul>
           <div class="kit-actions">
-            <a class="kit-button" href="./submit-payload.html">Design Partner Path</a>
+            <a class="kit-button" href="./docs/evaluation-pack-phase1.md">Open Evaluation Pack</a>
           </div>
         </div>
       </section>
 
       <p class="kit-footer">
-        Static publishing target: this entire <span class="kit-inline-code">docs/public/</span>
-        directory, with <span class="kit-inline-code">index.html</span> as the entry page.
+        This public kit documents the narrow Phase 1 trust-proxy surface only.
       </p>
     </main>
   </body>

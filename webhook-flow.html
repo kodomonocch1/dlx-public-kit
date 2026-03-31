@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DLX Webhook Flow</title>
+    <title>DLX Secondary Delivery Note</title>
     <link rel="stylesheet" href="./kit.css" />
   </head>
   <body class="kit-page">
@@ -14,8 +14,7 @@
           <a href="./index.html">Index</a>
           <a href="./quickstart.html">Quickstart</a>
           <a href="./api-overview.html">API Overview</a>
-          <a href="./webhook-flow.html" aria-current="page">Webhook Flow</a>
-          <a href="./roi-calculator.html">ROI Calculator</a>
+          <a href="./webhook-flow.html" aria-current="page">Secondary Delivery</a>
           <a href="./receipt-viewer.html">Receipt Viewer</a>
         </nav>
       </div>
@@ -23,55 +22,39 @@
 
     <main class="kit-main">
       <section class="kit-hero">
-        <p class="kit-eyebrow">Delivery Boundary</p>
-        <h1>Webhook delivery does not redefine workflow truth.</h1>
+        <p class="kit-eyebrow">Secondary Delivery</p>
+        <h1>Delivery signals do not redefine Phase 1 truth.</h1>
         <p class="kit-lede">
-          The gateway is accepted-first. Webhooks are optional for evaluation, and polling remains
-          a valid path for checking terminal states.
+          Delivery notifications are secondary in Phase 1. The public evaluator path remains
+          `extract` followed by `get_execution`.
+        </p>
+        <p class="kit-copy">
+          The gateway may handle delivery behind the scenes, but that is not the public product
+          frame and should not replace terminal status at the trust boundary.
         </p>
       </section>
 
       <section class="kit-section">
-        <h2>Webhook Test Endpoint</h2>
-        <p class="kit-copy">
-          The current public test path for evaluating the delivery boundary is
-          <span class="kit-inline-code">POST /v1/webhooks/test</span>.
-        </p>
+        <h2>Illustrative Delivery Notice</h2>
         <pre class="kit-code">{
   "accepted": true,
-  "eventId": "exec_mmz8xzls_8gr5jxyq",
-  "targetUrl": "https://webhook.site/af214b59-a05d-431f-9d81-e4706a6a3e96",
-  "eventType": "gateway.delivery.test",
-  "receivedAt": "2026-03-20T18:42:40.384Z",
-  "deliveryState": "delivered"
-}</pre>
-      </section>
-
-      <section class="kit-section">
-        <h2>Observed Webhook Payload</h2>
-        <p class="kit-copy">
-          Confirmed observed payload from the webhook target:
-        </p>
-        <pre class="kit-code">{
-  "eventId": "exec_mmz8xzls_8gr5jxyq",
-  "eventType": "gateway.delivery.test",
-  "deliveredAt": "2026-03-20T18:42:40.384Z",
-  "payload": {
-    "probe": "phase1-demo"
-  }
+  "eventId": "evt_01hzphase1delivery",
+  "eventType": "dlx.phase1.delivery.notice",
+  "deliveryState": "delivered",
+  "deliveredAt": "2026-03-31T09:02:00.000Z"
 }</pre>
       </section>
 
       <section class="kit-section">
         <h2>Important Boundary</h2>
         <ul class="kit-list">
-          <li>webhook is not required for evaluation</li>
-          <li>polling <span class="kit-inline-code">GET /v1/executions/:id</span> remains the simplest path for succeeded and failed_safe evaluation</li>
-          <li>execution terminal states remain <span class="kit-inline-code">succeeded</span> and <span class="kit-inline-code">failed_safe</span></li>
+          <li>secondary delivery is optional for evaluation</li>
+          <li>terminal truth still comes from <span class="kit-inline-code">get_execution</span></li>
+          <li><span class="kit-inline-code">succeeded</span> and <span class="kit-inline-code">failed_safe</span> remain the states that matter for evaluator judgment</li>
         </ul>
         <div class="kit-actions">
           <a class="kit-button" href="./api-overview.html">Back To API Overview</a>
-          <a class="kit-button secondary" href="./index.html#next-step">Next Step</a>
+          <a class="kit-button secondary" href="./docs/positioning-phase1.md">Positioning Note</a>
         </div>
       </section>
     </main>

@@ -3,7 +3,7 @@
   "receiptId": "rcpt_01hzk8m7v7k8d2w4n8y5q1s4t",
   "executionId": "exec_01hzk8jyr4r2x0hh9e0d7f2f4q",
   "workflowId": "wf_01hzk8k8vzw6w1d1m2f6n9j3pa",
-  "managedWorkflow": "auditable_execution_gateway",
+  "surface": "phase1_trust_proxy",
   "status": "succeeded",
   "outcome": "validated_success",
   "outputContract": "contract:extract.result.v1",

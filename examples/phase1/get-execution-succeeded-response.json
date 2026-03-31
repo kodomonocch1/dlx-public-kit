@@ -1,0 +1,11 @@
+{
+  "executionId": "exec_01hzphase1example",
+  "workflowId": "wf_01hzphase1example",
+  "status": "succeeded",
+  "finalOutput": {
+    "result": "approved",
+    "status": "complete"
+  },
+  "deliveryState": "recorded",
+  "receiptUrl": "/v1/executions/exec_01hzphase1example/receipt"
+}

@@ -1,0 +1,10 @@
+{
+  "executionId": "exec_01hzphase1safe",
+  "workflowId": "wf_01hzphase1safe",
+  "status": "failed_safe",
+  "safeFailure": {
+    "failureClassification": "schema_failure"
+  },
+  "deliveryState": "recorded",
+  "receiptUrl": "/v1/executions/exec_01hzphase1safe/receipt"
+}

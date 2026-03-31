@@ -1,0 +1,11 @@
+{
+  "input": {
+    "text": "Extract the status token from: order=DLX-1001; status=approved"
+  },
+  "outputContract": "contract:extract.result.v1",
+  "budget": {
+    "maximumEu": 1,
+    "reserveEu": 1
+  },
+  "idempotencyKey": "phase1-eval-001"
+}

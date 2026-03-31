@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "dlx-phase1": {
+      "command": "<provided-mcp-command>",
+      "args": [
+        "<optional-arg>"
+      ],
+      "env": {
+        "DLX_BASE_URL": "https://<evaluation-endpoint>",
+        "DLX_API_KEY": "<evaluation-api-key>"
+      }
+    }
+  }
+}

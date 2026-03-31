@@ -1,22 +1,40 @@
-# DLX Public Evaluator Kit
+# DLX Public Kit
 
-This repo is the public evaluator kit for a narrow auditable execution surface. It is a static, public-facing hub for evaluators who need to understand the current managed execution endpoint, review the workflow insurance / reliability layer, and decide whether to submit one payload for review.
+DLX Phase 1 is a public evaluator kit for a thin MCP-native trust proxy. The public face is intentionally narrow: evaluators call `extract`, then `get_execution`, and judge the trust boundary by whether work ends in `succeeded` or `failed_safe`.
 
-The evaluator flow is intentionally narrow. A submission is first accepted, then it resolves to either `succeeded` or `failed_safe`. That framing matters: the public kit is about verified result or safe failure at the workflow boundary, not optimistic completion or broad product claims.
+The gateway remains behind that surface as an internal / secondary delivery layer. It is not the public product face for Phase 1, and this repo should not be read as a broad gateway, dashboard, marketplace, or multi-workflow offering.
 
-Use the static pages here to move through the current evaluator path. Start at the [public evaluator kit home](./index.html), then review the [quickstart](./quickstart.html), inspect the [receipt viewer](./receipt-viewer.html), estimate downstream cost with the [ROI calculator](./roi-calculator.html), or use the [submit payload page](./submit-payload.html) when you are ready to share one workflow payload in a narrow intake flow.
+## What Is Included
 
-This repo is public-facing only. It is not the private DLX kernel implementation, it does not expose backend code, and it does not define new runtime or product capabilities beyond the current evaluator kit surface.
+- evaluator-facing Phase 1 docs
+- sanitized request / response examples for `extract` and `get_execution`
+- public-safe receipt samples and a static receipt viewer
+- a compact verification note describing current local evidence
 
-Contact: [tetsutetsu11@icloud.com](mailto:tetsutetsu11@icloud.com)
+## What Is Not Included
 
-## How To Engage
+- private kernel implementation code
+- internal runbooks, operator notes, or machine-specific setup
+- a broad public API catalog
+- multiple public workflows or workflow authoring features
 
-- request an evaluation API key
-- submit one payload
-- open a discussion
-- open an issue if you want to share a payload in structured form
+## Start Here
 
-## Community Routing
+- [docs/quickstart-phase1.md](./docs/quickstart-phase1.md)
+- [docs/api-phase1.md](./docs/api-phase1.md)
+- [docs/verification-phase1.md](./docs/verification-phase1.md)
+- [docs/positioning-phase1.md](./docs/positioning-phase1.md)
+- [examples/phase1/README.md](./examples/phase1/README.md)
 
-Use the short routing note in [docs/community-routing.md](./docs/community-routing.md) to decide when to use Discussions, Issues, email, or the submit payload page.
+## Current Local Verification Evidence
+
+Current evidence is local and narrow, not a production claim:
+
+- repo-local MCP stdio probe passed end to end
+- `initialize`, `tools/list`, `extract`, and `get_execution` passed
+- the final observed outcome was `succeeded`
+- a receipt reference was present on the terminal result
+
+## Contact
+
+Email [tetsutetsu11@icloud.com](mailto:tetsutetsu11@icloud.com) for evaluation access or public Phase 1 questions.

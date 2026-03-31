@@ -13,10 +13,8 @@
         <nav class="kit-nav" aria-label="Evaluator kit">
           <a href="./index.html">Index</a>
           <a href="./quickstart.html" aria-current="page">Quickstart</a>
-          <a href="./submit-payload.html">Submit Payload</a>
           <a href="./api-overview.html">API Overview</a>
-          <a href="./webhook-flow.html">Webhook Flow</a>
-          <a href="./roi-calculator.html">ROI Calculator</a>
+          <a href="./docs/verification-phase1.md">Verification</a>
           <a href="./receipt-viewer.html">Receipt Viewer</a>
         </nav>
       </div>
@@ -25,101 +23,83 @@
     <main class="kit-main">
       <section class="kit-hero">
         <p class="kit-eyebrow">DLX Quickstart</p>
-        <h1>Understand the current flow in three minutes.</h1>
+        <h1>Understand the Phase 1 public path in a few minutes.</h1>
         <p class="kit-lede">
-          DLX Phase 1 is a workflow safety layer for Auditable Execution Gateway, not raw API
-          access. The evaluator path is narrow on purpose.
+          DLX Phase 1 is presented publicly as a thin MCP-native trust proxy. The evaluator flow is
+          intentionally narrow: discover the tools, call
+          <span class="kit-inline-code">extract</span>, then check
+          <span class="kit-inline-code">get_execution</span> until the run is terminal.
         </p>
         <p class="kit-copy">
-          Current live evaluation base URL:
-          <span class="kit-inline-code">https://nurturing-nurturing-production.up.railway.app</span>
+          The gateway remains behind this surface as an internal / secondary layer and is not the
+          main evaluator framing.
         </p>
       </section>
 
       <section class="kit-section">
         <h2>Current Public Surface</h2>
         <ul class="kit-list">
-          <li><span class="kit-inline-code">POST /v1/executions/extract</span></li>
-          <li><span class="kit-inline-code">GET /v1/executions/:id</span></li>
-          <li>optional webhook delivery for completion notification</li>
+          <li><span class="kit-inline-code">extract</span></li>
+          <li><span class="kit-inline-code">get_execution</span></li>
         </ul>
       </section>
 
       <section class="kit-section">
         <h2>Evaluator Path</h2>
         <ol class="kit-list">
-          <li>create an execution with <span class="kit-inline-code">POST /v1/executions/extract</span></li>
-          <li>receive an accepted-first response</li>
-          <li>poll <span class="kit-inline-code">GET /v1/executions/:id</span> or optionally provide a webhook target</li>
-          <li>reach either succeeded or failed_safe</li>
-          <li>use the receipt viewer and ROI calculator where relevant</li>
+          <li>connect an MCP-capable client using the evaluation configuration you were given</li>
+          <li>run <span class="kit-inline-code">initialize</span> and <span class="kit-inline-code">tools/list</span></li>
+          <li>confirm only <span class="kit-inline-code">extract</span> and <span class="kit-inline-code">get_execution</span> are exposed</li>
+          <li>call <span class="kit-inline-code">extract</span></li>
+          <li>keep the returned <span class="kit-inline-code">executionId</span></li>
+          <li>call <span class="kit-inline-code">get_execution</span> until the result is terminal</li>
+          <li>interpret <span class="kit-inline-code">succeeded</span> or <span class="kit-inline-code">failed_safe</span> and note any receipt reference</li>
         </ol>
       </section>
 
       <section class="kit-section">
-        <h2>Minimal Live Request</h2>
-        <div class="kit-notice">
-          <p>
-            An evaluation API key is required. Request one if you want to test the live gateway.
-          </p>
-        </div>
-        <pre class="kit-code">curl -X POST https://nurturing-nurturing-production.up.railway.app/v1/executions/extract \
-  -H "content-type: application/json" \
-  -H "x-api-key: &lt;YOUR_EVAL_API_KEY&gt;" \
-  -d '{
-    "input": { "text": "phase1-success" },
-    "outputContract": "contract:extract.result.v1",
-    "budget": { "maximumEu": 1 },
-    "idempotencyKey": "phase1-live-eval-1"
-  }'</pre>
+        <h2>Minimal <span class="kit-inline-code">extract</span> Request</h2>
+        <pre class="kit-code">{
+  "input": {
+    "text": "Extract the status token from: order=DLX-1001; status=approved"
+  },
+  "outputContract": "contract:extract.result.v1",
+  "budget": {
+    "maximumEu": 1,
+    "reserveEu": 1
+  },
+  "idempotencyKey": "phase1-eval-001"
+}</pre>
         <p class="kit-copy">
-          The create response is accepted-first. <span class="kit-inline-code">pollUrl</span> is a
-          relative path and should be resolved against the gateway base URL, for example
-          <span class="kit-inline-code">https://nurturing-nurturing-production.up.railway.app/v1/executions/exec_mmz8xtgp_h5pael2y</span>.
+          Use <span class="kit-inline-code">examples/phase1/mcp-config.template.json</span> as a
+          placeholder config template and <span class="kit-inline-code">examples/phase1/</span>
+          for sanitized request and response examples.
         </p>
       </section>
 
       <section class="kit-section">
         <h2>What You Get</h2>
         <ul class="kit-list">
-          <li>guaranteed / auditable task execution at the workflow boundary</li>
-          <li>a workflow safety layer, not just an LLM call</li>
-          <li>succeeded or failed_safe, not silent optimistic completion</li>
-          <li>polling is a valid evaluator path; webhook is optional</li>
+          <li>accepted-first execution at the trust boundary</li>
+          <li>terminal truth via <span class="kit-inline-code">succeeded</span> or <span class="kit-inline-code">failed_safe</span></li>
+          <li>a receipt reference on terminal output when generated</li>
+          <li>a public surface that stays fixed and intentionally narrow</li>
         </ul>
         <div class="kit-actions">
           <a class="kit-button" href="./api-overview.html">Next: API Overview</a>
-          <a class="kit-button secondary" href="./receipt-viewer.html">Trust Artifact View</a>
+          <a class="kit-button secondary" href="./docs/verification-phase1.md">Read Verification Note</a>
         </div>
       </section>
 
       <section class="kit-section">
-        <h2>Need Evaluator Review On One Real Payload?</h2>
+        <h2>Need More Context?</h2>
         <p class="kit-copy">
-          Use the narrow design-partner path when you want to move from "interesting" to one sample
-          payload, one target schema, and either polling or webhook as the return method.
+          Use the API note for response shapes, the receipt viewer for the public-safe trust
+          artifact, and the positioning note for the Phase 1 public story.
         </p>
         <div class="kit-actions">
-          <a class="kit-button" href="./submit-payload.html">Submit One Payload For Review</a>
-        </div>
-      </section>
-
-      <section class="kit-section">
-        <h2>Contact / Next Step</h2>
-        <div class="kit-cta">
-          <h3>Evaluator Access</h3>
-          <p>
-            Email <a href="mailto:tetsutetsu11@icloud.com">tetsutetsu11@icloud.com</a> to request
-            an evaluation API key, submit one payload for review, or contact for evaluator access.
-          </p>
-          <ul class="kit-list">
-            <li>request an evaluation API key</li>
-            <li>submit one payload for review</li>
-            <li>contact for evaluator access</li>
-          </ul>
-          <div class="kit-actions">
-            <a class="kit-button" href="./submit-payload.html">Request Evaluator Review</a>
-          </div>
+          <a class="kit-button" href="./receipt-viewer.html">Receipt Viewer</a>
+          <a class="kit-button secondary" href="./docs/positioning-phase1.md">Positioning Note</a>
         </div>
       </section>
     </main>

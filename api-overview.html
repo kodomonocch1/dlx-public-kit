@@ -14,8 +14,7 @@
           <a href="./index.html">Index</a>
           <a href="./quickstart.html">Quickstart</a>
           <a href="./api-overview.html" aria-current="page">API Overview</a>
-          <a href="./webhook-flow.html">Webhook Flow</a>
-          <a href="./roi-calculator.html">ROI Calculator</a>
+          <a href="./docs/verification-phase1.md">Verification</a>
           <a href="./receipt-viewer.html">Receipt Viewer</a>
         </nav>
       </div>
@@ -23,72 +22,77 @@
 
     <main class="kit-main">
       <section class="kit-hero">
-        <p class="kit-eyebrow">Current Gateway Shape</p>
-        <h1>Accepted first. Then succeeded or failed_safe.</h1>
+        <p class="kit-eyebrow">Phase 1 MCP Surface</p>
+        <h1><span class="kit-inline-code">extract</span> first. <span class="kit-inline-code">get_execution</span> for truth.</h1>
         <p class="kit-lede">
-          This is the smallest useful public evaluator view of the current Auditable Execution
-          Gateway API. It stays inside the current managed execution endpoint.
+          This is the smallest useful public evaluator view of the current DLX Phase 1 surface. The
+          gateway remains an internal / secondary layer behind the trust proxy.
         </p>
       </section>
 
       <section class="kit-section">
-        <h2>Request Example</h2>
+        <h2><span class="kit-inline-code">extract</span> Arguments</h2>
         <pre class="kit-code">{
   "input": {
-    "text": "phase1-success"
+    "text": "Extract the status token from: order=DLX-1001; status=approved"
   },
   "outputContract": "contract:extract.result.v1",
   "budget": {
     "maximumEu": 1,
     "reserveEu": 1
   },
-  "idempotencyKey": "eval-request-001",
-  "webhookUrl": "https://example.com/dlx/webhook"
+  "idempotencyKey": "phase1-eval-001"
 }</pre>
       </section>
 
       <section class="kit-section">
-        <h2>Acceptance Response</h2>
+        <h2>Accepted Response</h2>
         <pre class="kit-code">{
-  "executionId": "exec_mmz8xtgp_h5pael2y",
-  "workflowId": "wf_mmz8xtgp_shoocoiz",
+  "executionId": "exec_01hzphase1example",
+  "workflowId": "wf_01hzphase1example",
   "status": "accepted",
-  "acceptedAt": "2026-03-20T18:42:32.425Z",
-  "pollUrl": "/v1/executions/exec_mmz8xtgp_h5pael2y"
+  "acceptedAt": "2026-03-31T09:00:00.000Z"
 }</pre>
         <p class="kit-copy">
-          <span class="kit-inline-code">pollUrl</span> is relative. Resolve it against the gateway
-          base URL you are evaluating.
+          The public flow is accepted-first. Terminal truth comes later through
+          <span class="kit-inline-code">get_execution</span>.
         </p>
+      </section>
+
+      <section class="kit-section">
+        <h2><span class="kit-inline-code">get_execution</span> Arguments</h2>
+        <pre class="kit-code">{
+  "executionId": "exec_01hzphase1example"
+}</pre>
       </section>
 
       <section class="kit-grid">
         <article class="kit-card">
           <h3>Succeeded Response</h3>
           <pre class="kit-code">{
-  "executionId": "exec_mmz8xtgp_h5pael2y",
-  "workflowId": "wf_mmz8xtgp_shoocoiz",
+  "executionId": "exec_01hzphase1example",
+  "workflowId": "wf_01hzphase1example",
   "status": "succeeded",
-  "workflowStatus": "delivery_recorded",
   "finalOutput": {
-    "result": "phase1-success",
+    "result": "approved",
     "status": "complete"
   },
-  "deliveryState": "recorded"
+  "deliveryState": "recorded",
+  "receiptUrl": "/v1/executions/exec_01hzphase1example/receipt"
 }</pre>
         </article>
 
         <article class="kit-card">
           <h3>failed_safe Response</h3>
           <pre class="kit-code">{
-  "executionId": "exec_mmz8xw6e_zyhx6twm",
-  "workflowId": "wf_mmz8xw6e_xvcyb99x",
+  "executionId": "exec_01hzphase1safe",
+  "workflowId": "wf_01hzphase1safe",
   "status": "failed_safe",
-  "workflowStatus": "delivery_recorded",
   "safeFailure": {
     "failureClassification": "schema_failure"
   },
-  "deliveryState": "recorded"
+  "deliveryState": "recorded",
+  "receiptUrl": "/v1/executions/exec_01hzphase1safe/receipt"
 }</pre>
         </article>
       </section>
@@ -96,13 +100,13 @@
       <section class="kit-section">
         <h2>Interpretation</h2>
         <ul class="kit-list">
-          <li><span class="kit-inline-code">succeeded</span> means deterministic validation passed.</li>
-          <li><span class="kit-inline-code">failed_safe</span> means the workflow stopped without claiming <span class="kit-inline-code">succeeded</span>.</li>
-          <li><span class="kit-inline-code">deliveryState</span> describes notification handling, not business outcome truth.</li>
-          <li>the latest confirmed live success and failed_safe runs both ended with <span class="kit-inline-code">deliveryState: "recorded"</span>.</li>
+          <li><span class="kit-inline-code">succeeded</span> means validation passed at the public contract boundary</li>
+          <li><span class="kit-inline-code">failed_safe</span> means the system refused to claim success</li>
+          <li><span class="kit-inline-code">deliveryState</span> is supporting delivery metadata, not the trust decision itself</li>
+          <li><span class="kit-inline-code">receiptUrl</span> is a receipt reference in Phase 1, not a promise of a broad public receipt API</li>
         </ul>
         <div class="kit-actions">
-          <a class="kit-button" href="./webhook-flow.html">Next: Webhook Flow</a>
+          <a class="kit-button" href="./docs/api-phase1.md">Open Markdown Version</a>
           <a class="kit-button secondary" href="./receipt-viewer.html">Receipt Viewer</a>
         </div>
       </section>
