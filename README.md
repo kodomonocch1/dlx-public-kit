@@ -37,4 +37,4 @@ Current evidence is local and narrow, not a production claim:
 
 ## Contact
 
-Email [tetsutetsu11@icloud.com](mailto:tetsutetsu11@icloud.com) for evaluation access or public Phase 1 questions.
+Email tetsutetsu11@icloud.com for Phase 1 evaluation questions or payload discussion.
