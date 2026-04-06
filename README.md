@@ -30,6 +30,7 @@ The gateway remains behind that surface as an internal / secondary delivery laye
 
 Current evidence is local and narrow, not a production claim:
 
+## Currently looking for: 1 invoice-classification workflow with an explicit expected label.
 - repo-local MCP stdio probe passed end to end
 - `initialize`, `tools/list`, `extract`, and `get_execution` passed
 - the final observed outcome was `succeeded`
